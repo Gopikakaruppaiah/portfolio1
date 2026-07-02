@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journey of Gopika M — Computer Science Engineering </title>
+<meta name="description" content="The digital engineering journal of Gopika M — Full Stack Developer, Blockchain Honours Student, and Computer Science Engineer. Explore my journey through interactive pages.">
+<meta property="og:title" content="Journey of Gopika M">
+<meta property="og:description" content="A premium interactive portfolio told as a hardcover engineering journal.">
+<meta property="og:type" content="website">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Poppins:wght@300;400;500;600&family=Caveat:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --cream: #F7F3EB;
+  --paper: #FFFDF8;
+  --black: #111111;
+  --gold: #B8863B;
+  --coffee: #8B5E3C;
+  --warm-grey: #D9D9D9;
+  --dark-grey: #444444;
+  --accent: #C69C6D;
+  --hover-bg: #E8DCC8;
+  --shadow-sm: 0 2px 8px rgba(139,94,60,0.10);
+  --shadow-md: 0 6px 24px rgba(139,94,60,0.15);
+  --shadow-lg: 0 16px 56px rgba(139,94,60,0.20);
+  --shadow-book: 0 32px 80px rgba(60,30,10,0.35), 0 8px 20px rgba(60,30,10,0.20);
+  --radius-card: 16px;
+  --radius-btn: 12px;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-body: 'Poppins', sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --font-btn: 'Montserrat', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: #2C1810;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(90,45,15,0.6) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(60,25,8,0.5) 0%, transparent 50%);
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--black);
+  cursor: none;
+}
+body.mode-recruiter { overflow-y: auto; overflow-x: hidden; }
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+#cursor {
+  position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+}
+.cursor-ring {
+  width: 36px; height: 36px; border: 2px solid var(--gold);
+  border-radius: 50%; position: absolute;
+  transform: translate(-50%,-50%);
+  transition: transform 0.08s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+}
+.cursor-dot {
+  width: 6px; height: 6px; background: var(--gold);
+  border-radius: 50%; position: absolute;
+  transform: translate(-50%,-50%);
+  transition: transform 0.04s ease;
+}
+body.cursor-hover .cursor-ring {
+  width: 52px; height: 52px;
+  background: rgba(184,134,59,0.12);
+}
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+#loading-screen {
+  position: fixed; inset: 0; z-index: 8000;
+  background: #1A0E07;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transition: opacity 0.8s ease;
+}
+#loading-screen.fade-out { opacity: 0; pointer-events: none; }
+.loading-book {
+  width: 140px; height: 100px;
+  position: relative; margin-bottom: 32px;
+}
+.loading-book-cover {
+  width: 140px; height: 100px;
+  background: linear-gradient(135deg, #8B5E3C 0%, #765d49 50%, #5A3515 100%);
+  border-radius: 4px 12px 12px 4px;
+  box-shadow: var(--shadow-book);
+  position: relative;
+  animation: bookPulse 2s ease-in-out infinite;
+  display: flex; align-items: center; justify-content: center;
+}
+.loading-book-spine {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 12px;
+  background: linear-gradient(to right, #4A2810, #773614);
+  border-radius: 4px 0 0 4px;
+}
+.loading-book-title {
+  font-family: var(--font-serif);
+  font-size: 11px; color: var(--accent);
+  text-align: center; letter-spacing: 0.5px;
+  padding-left: 12px;
+}
+@keyframes bookPulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+.loading-text {
+  font-family: var(--font-serif); color: var(--accent);
+  text-align: center;
+}
+.loading-text .of { font-family: var(--font-hand); font-size: 22px; display: block; opacity: 0.8; }
+.loading-text .name { font-size: 28px; font-weight: 700; letter-spacing: 2px; display: block; margin-top: 4px; }
+.loading-dots { margin-top: 32px; display: flex; gap: 8px; }
+.loading-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--gold); opacity: 0.3;
+  animation: dotPulse 1.4s ease-in-out infinite;
+}
+.loading-dot:nth-child(2) { animation-delay: 0.2s; }
+.loading-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotPulse { 0%,80%,100% { opacity: 0.3; transform: scale(1); } 40% { opacity: 1; transform: scale(1.3); } }
+
+/* ============================================================
+   DESK BACKGROUND SCENE
+   ============================================================ */
+#desk-scene {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden;
+  background: linear-gradient(160deg, #3D2010 0%, #2A1308 40%, #1E0D05 100%);
+}
+.desk-surface {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 40%;
+  background: linear-gradient(to bottom, #4A2810, #3A1E0A);
+  border-top: 2px solid rgba(139,94,60,0.3);
+}
+.desk-grain {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(255,255,255,0.01) 3px, rgba(255,255,255,0.01) 6px),
+    repeating-linear-gradient(0deg, transparent, transparent 8px, rgba(0,0,0,0.04) 8px, rgba(0,0,0,0.04) 9px);
+}
+.window-light {
+  position: absolute; top: -10%; left: 15%; width: 35%; height: 60%;
+  background: radial-gradient(ellipse, rgba(255,220,150,0.06) 0%, transparent 70%);
+}
+.desk-object { position: absolute; }
+.coffee-mug {
+  right: 12%; bottom: calc(40% + 8px);
+  width: 50px; height: 60px;
+  background: linear-gradient(135deg, #5A5A5A, #3A3A3A);
+  border-radius: 4px 4px 8px 8px;
+  box-shadow: 4px 4px 12px rgba(0,0,0,0.4);
+}
+.coffee-mug::after {
+  content: '';
+  position: absolute; top: 6px; left: 8px; right: 8px; height: 8px;
+  background: rgba(80,40,10,0.8); border-radius: 2px;
+}
+.pencil {
+  right: 22%; bottom: calc(40% + 4px);
+  width: 6px; height: 80px;
+  background: linear-gradient(to bottom, #E8C864, #D4A820, #8B5E3C);
+  border-radius: 3px 3px 0 0;
+  transform: rotate(-15deg);
+}
+.plant-pot {
+  left: 8%; bottom: calc(40% + 0px);
+  width: 40px; height: 50px;
+}
+.plant-body {
+  width: 40px; height: 30px;
+  background: linear-gradient(135deg, #8B5E3C, #6B4020); border-radius: 0 0 6px 6px;
+  position: absolute; bottom: 0;
+}
+.plant-leaves {
+  position: absolute; top: -20px; left: -8px;
+  font-size: 32px; line-height: 1; transform: rotate(-10deg);
+  filter: hue-rotate(20deg) brightness(0.6);
+}
+.floating-particle {
+  position: absolute;
+  width: 3px; height: 3px;
+  background: rgba(184,134,59,0.4);
+  border-radius: 50%;
+  animation: floatParticle linear infinite;
+}
+@keyframes floatParticle {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+/* ============================================================
+   BOOK CONTAINER
+   ============================================================ */
+#book-world {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  perspective: 1800px;
+}
+#book-container {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease;
+}
+
+/* ============================================================
+   CLOSED BOOK (Cover)
+   ============================================================ */
+#closed-book {
+  width: 520px;
+  height: 680px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: default;
+}
+
+/* Book spine */
+.book-spine {
+  position: absolute; left: -32px; top: 4px; bottom: 4px; width: 32px;
+  background: linear-gradient(to right, #4A2810 0%, #7A4520 40%, #5A3018 70%, #3A1E08 100%);
+  border-radius: 4px 0 0 4px;
+  box-shadow: -4px 0 12px rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  writing-mode: vertical-lr; text-orientation: mixed;
+  transform: rotateY(180deg) translateX(100%);
+}
+.spine-text {
+  font-family: var(--font-serif); color: var(--accent);
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  padding: 16px 0;
+}
+
+/* Book cover */
+.book-cover {
+  width: 520px; height: 680px;
+  background: linear-gradient(160deg, #6B3A1F 0%, #8B4E28 20%, #7A3D1A 50%, #5A2A0E 80%, #4A1E08 100%);
+  border-radius: 4px 16px 16px 4px;
+  box-shadow: var(--shadow-book);
+  position: relative; overflow: hidden;
+  border-left: 3px solid rgba(90,50,20,0.8);
+}
+
+/* Leather texture */
+.book-cover::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+  opacity: 0.6; mix-blend-mode: overlay;
+}
+
+/* Gold border emboss */
+.cover-border {
+  position: absolute; inset: 16px;
+  border: 2px solid rgba(184,134,59,0.45);
+  border-radius: 2px 12px 12px 2px;
+  box-shadow: inset 0 0 20px rgba(184,134,59,0.05);
+}
+.cover-border-inner {
+  position: absolute; inset: 4px;
+  border: 1px solid rgba(184,134,59,0.20);
+  border-radius: 1px 10px 10px 1px;
+}
+
+/* Cover content */
+.cover-content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; padding: 56px 48px 48px;
+}
+
+.cover-subtitle-top {
+  font-family: var(--font-hand);
+  font-size: 22px; color: rgba(198,156,109,0.75);
+  letter-spacing: 1px; margin-bottom: 6px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+.cover-name {
+  font-family: var(--font-serif);
+  font-size: 54px; font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 4px;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4), 0 0 40px rgba(184,134,59,0.2);
+  line-height: 1.1;
+}
+
+.cover-name-m {
+  color: var(--gold);
+}
+
+.cover-divider {
+  width: 120px; height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 20px 0;
+}
+
+.cover-roles {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.cover-role {
+  font-family: var(--font-btn); font-size: 10px;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: rgba(198,156,109,0.65);
+}
+
+
+
+/* Bookmark ribbon */
+.bookmark-ribbon {
+  position: absolute; top: -8px; right: 52px;
+  width: 36px; padding: 48px 0 20px;
+  background: linear-gradient(to bottom, var(--gold) 0%, #A07030 100%);
+  border-radius: 0 0 4px 4px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-end;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), 50% 100%, 0 calc(100% - 12px));
+  transition: transform 0.3s ease;
+  transform-origin: top center;
+  z-index: 20;
+}
+.bookmark-ribbon:hover {
+  animation: ribbonSwing 0.5s ease-in-out;
+}
+@keyframes ribbonSwing {
+  0%,100% { transform: rotate(0deg); }
+  25% { transform: rotate(4deg); }
+  75% { transform: rotate(-4deg); }
+}
+.bookmark-text {
+  writing-mode: vertical-lr;
+  font-family: var(--font-btn); font-size: 9px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 8px;
+}
+
+/* Cover decorations */
+.cover-coffee-stain {
+  position: absolute; bottom: 60px; left: 28px;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: rgba(80,40,10,0.12);
+  border: 2px solid rgba(80,40,10,0.15);
+  box-shadow: inset 0 0 12px rgba(80,40,10,0.1);
+}
+.cover-butterfly {
+  position: absolute;
+  font-size: 18px; opacity: 0.4;
+  animation: float 4s ease-in-out infinite;
+}
+.cover-butterfly:nth-child(1) { top: 20%; left: 12%; animation-delay: 0s; }
+.cover-butterfly:nth-child(2) { top: 35%; right: 14%; font-size: 12px; animation-delay: 1.5s; }
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-8px) rotate(5deg); }
+}
+
+/* Cover quick-links */
+.cover-links {
+  position: absolute; bottom: 28px; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+  padding: 0 48px;
+}
+.cover-link-btn {
+  font-family: var(--font-btn); font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(198,156,109,0.7);
+  cursor: pointer; padding: 6px 0;
+  border-bottom: 1px solid rgba(184,134,59,0.25);
+  transition: color 0.2s ease, border-color 0.2s ease;
+  background: none; border-top: none; border-left: none; border-right: none;
+}
+.cover-link-btn:hover { color: var(--accent); border-color: var(--accent); }
+.cover-links-sep { color: rgba(184,134,59,0.3); font-size: 12px; }
+
+.cover-social-row {
+  position: absolute; bottom: 64px; left: 48px;
+  display: flex; gap: 16px; align-items: center;
+}
+.social-icon-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(184,134,59,0.15);
+  border: 1px solid rgba(184,134,59,0.3);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--accent);
+  font-size: 14px; text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.social-icon-btn:hover {
+  transform: translateY(-3px);
+  background: rgba(184,134,59,0.25);
+  box-shadow: 0 4px 12px rgba(184,134,59,0.3);
+}
+
+/* ============================================================
+   OPEN BOOK
+   ============================================================ */
+#open-book {
+  display: none;
+  width: 1020px; /* two pages side by side */
+  height: 680px;
+  position: relative;
+  transform-style: preserve-3d;
+}
+#open-book.visible { display: flex; }
+
+.book-open-spine {
+  width: 20px; height: 100%;
+  background: linear-gradient(to right, #5A3018, #8B5E3C, #5A3018);
+  flex-shrink: 0;
+  box-shadow: 0 0 16px rgba(0,0,0,0.4);
+  position: relative; z-index: 10;
+}
+.book-open-spine::before {
+  content: ''; position: absolute; inset-block: 20px; left: 2px; right: 2px;
+  background: linear-gradient(to right, rgba(255,255,255,0.05), rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+  border-radius: 1px;
+}
+
+.book-pages-container {
+  flex: 1; display: flex; position: relative;
+  box-shadow: var(--shadow-book);
+}
+
+/* Individual page */
+.book-page {
+  width: 500px; height: 680px;
+  background: var(--paper);
+  position: relative; overflow: hidden;
+  padding: 48px 40px 48px;
+  flex-shrink: 0;
+  display: none;
+}
+.book-page.left-page { border-radius: 12px 0 0 12px; }
+.book-page.right-page { border-radius: 0 12px 12px 0; }
+.book-page.active { display: block; }
+
+/* Paper texture overlay */
+.book-page::before {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.7; z-index: 0;
+}
+
+/* Page number */
+.page-number {
+  position: absolute; bottom: 24px;
+  font-family: var(--font-serif); font-size: 11px; color: var(--dark-grey);
+  opacity: 0.5; font-style: italic;
+}
+.page-number.left { left: 40px; }
+.page-number.right { right: 40px; }
+
+/* Page inner content (above texture) */
+.page-content { position: relative; z-index: 1; height: 100%; }
+
+/* Ruled lines subtle */
+.page-ruled::after {
+  content: '';
+  position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none;
+  background-image: repeating-linear-gradient(transparent, transparent 31px, rgba(200,180,150,0.25) 31px, rgba(200,180,150,0.25) 32px);
+  z-index: 0;
+}
+
+/* ============================================================
+   PAGE NAVIGATION BUTTONS
+   ============================================================ */
+.page-nav {
+  position: absolute; top: 50%; z-index: 50;
+  transform: translateY(-50%);
+}
+.page-nav.left { left: -56px; }
+.page-nav.right { right: -56px; }
+.page-nav-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(184,134,59,0.2);
+  border: 2px solid rgba(184,134,59,0.4);
+  color: var(--gold); font-size: 18px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+  backdrop-filter: blur(8px);
+}
+.page-nav-btn:hover {
+  background: rgba(184,134,59,0.35);
+  transform: scale(1.1);
+}
+
+/* ============================================================
+   BOOKMARK TABS (open book state)
+   ============================================================ */
+.bookmarks-rail {
+  position: absolute; top: 80px; right: -48px;
+  display: flex; flex-direction: column; gap: 4px;
+  z-index: 30;
+}
+.bk-tab {
+  width: 44px; padding: 12px 6px;
+  background: var(--gold);
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  writing-mode: vertical-lr;
+  font-family: var(--font-btn); font-size: 8px;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: #fff;
+  transition: width 0.2s ease, padding 0.2s ease;
+  display: flex; align-items: center; justify-content: center;
+  clip-path: polygon(0 0, calc(100% - 0px) 0, 100% 50%, calc(100% - 0px) 100%, 0 100%);
+}
+.bk-tab:hover { width: 54px; }
+.bk-tab:nth-child(2) { background: var(--coffee); }
+.bk-tab:nth-child(3) { background: #7A5A30; }
+.bk-tab:nth-child(4) { background: #6A4A20; }
+.bk-tab:nth-child(5) { background: #8B6030; }
+.bk-tab:nth-child(6) { background: var(--gold); }
+
+/* ============================================================
+   MODE SWITCHER
+   ============================================================ */
+.mode-switcher {
+  position: fixed; top: 24px; right: 24px; z-index: 200;
+  display: flex; align-items: center; gap: 10px;
+}
+.mode-label {
+  font-family: var(--font-btn); font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(184,134,59,0.8);
+}
+.mode-toggle {
+  width: 52px; height: 26px;
+  background: rgba(184,134,59,0.2);
+  border: 1.5px solid rgba(184,134,59,0.4);
+  border-radius: 13px; position: relative;
+  cursor: pointer; transition: background 0.3s ease;
+}
+.mode-toggle::after {
+  content: '';
+  position: absolute; top: 3px; left: 3px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--gold);
+  transition: transform 0.3s ease;
+}
+.mode-toggle.active { background: rgba(184,134,59,0.4); }
+.mode-toggle.active::after { transform: translateX(26px); }
+
+/* ============================================================
+   PAGE CONTENT STYLES
+   ============================================================ */
+
+/* Welcome Page */
+.welcome-initial {
+  font-family: var(--font-hand); font-size: 52px;
+  color: var(--gold); line-height: 1;
+  margin-bottom: 8px;
+}
+.welcome-body {
+  font-family: var(--font-body); font-size: 14px; line-height: 1.9;
+  color: var(--dark-grey); margin-top: 20px;
+}
+.welcome-body em {
+  font-family: var(--font-hand); font-style: normal;
+  font-size: 18px; color: var(--coffee); display: block;
+  margin: 4px 0;
+}
+.continue-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-btn); font-size: 11px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); cursor: pointer;
+  padding: 10px 0; border-bottom: 1.5px solid var(--gold);
+  background: none; border-top: none; border-left: none; border-right: none;
+  margin-top: 28px;
+  transition: gap 0.2s ease;
+}
+.continue-btn:hover { gap: 14px; }
+
+/* Contents Page */
+.toc-title {
+  font-family: var(--font-serif); font-size: 32px;
+  color: var(--coffee); font-weight: 700; margin-bottom: 28px;
+  border-bottom: 2px solid rgba(139,94,60,0.2); padding-bottom: 12px;
+}
+.toc-item {
+  display: flex; align-items: baseline;
+  gap: 0; margin-bottom: 14px;
+  cursor: pointer; group: true;
+  padding: 4px 0;
+  transition: all 0.2s ease;
+}
+.toc-item:hover .toc-item-title { color: var(--gold); }
+.toc-num {
+  font-family: var(--font-mono); font-size: 11px; color: var(--accent);
+  min-width: 32px;
+}
+.toc-item-title {
+  font-family: var(--font-serif); font-size: 14px; color: var(--dark-grey);
+  flex: 1; transition: color 0.2s ease;
+}
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted rgba(139,94,60,0.25);
+  margin: 0 8px; position: relative; top: -3px;
+}
+.toc-page-num {
+  font-family: var(--font-mono); font-size: 11px; color: var(--accent);
+  min-width: 24px; text-align: right;
+}
+
+/* Section heading */
+.section-heading {
+  font-family: var(--font-serif); font-size: 28px;
+  font-weight: 700; color: var(--coffee);
+  margin-bottom: 6px;
+}
+.section-subheading {
+  font-family: var(--font-hand); font-size: 16px;
+  color: var(--accent); margin-bottom: 20px;
+}
+
+/* About page */
+.about-intro {
+  font-size: 13.5px; line-height: 1.85; color: var(--dark-grey);
+  margin-bottom: 16px;
+}
+.stat-chips {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;
+}
+.stat-chip {
+  background: rgba(184,134,59,0.12);
+  border: 1px solid rgba(184,134,59,0.25);
+  border-radius: 20px; padding: 6px 14px;
+  font-family: var(--font-btn); font-size: 11px;
+  letter-spacing: 1px; color: var(--coffee);
+  display: flex; align-items: center; gap: 6px;
+}
+.stat-chip .stat-val { font-weight: 600; color: var(--gold); }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 20px; }
+.timeline::before {
+  content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1.5px;
+  background: linear-gradient(to bottom, var(--gold), rgba(184,134,59,0.2));
+}
+.timeline-item { position: relative; margin-bottom: 18px; padding-left: 20px; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -26px; top: 5px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--gold); border: 2px solid var(--paper);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+.timeline-year {
+  font-family: var(--font-mono); font-size: 10px; color: var(--accent);
+  letter-spacing: 1px; margin-bottom: 2px;
+}
+.timeline-title {
+  font-family: var(--font-serif); font-size: 14px;
+  font-weight: 600; color: var(--black);
+}
+.timeline-sub {
+  font-size: 11.5px; color: var(--dark-grey); margin-top: 1px; line-height: 1.5;
+}
+
+/* Sticky notes */
+.sticky-notes-grid {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+.sticky-note {
+  padding: 12px 14px;
+  border-radius: 2px 10px 10px 2px;
+  font-family: var(--font-hand); font-size: 14px;
+  min-width: 90px;
+  box-shadow: 2px 4px 10px rgba(0,0,0,0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: default;
+}
+.sticky-note:nth-child(odd) { transform: rotate(-2deg); }
+.sticky-note:nth-child(even) { transform: rotate(1.5deg); }
+.sticky-note:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 4px 8px 16px rgba(0,0,0,0.18); }
+.sticky-yellow { background: #FFF9C4; }
+.sticky-peach { background: #FFE0CC; }
+.sticky-green { background: #D4EDDA; }
+.sticky-blue { background: #D1ECF1; }
+
+/* Skills grid */
+.skills-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+}
+.skill-tag {
+  background: rgba(247,243,235,0.8);
+  border: 1px solid rgba(184,134,59,0.2);
+  border-radius: 8px; padding: 8px 12px;
+  font-size: 12px; color: var(--dark-grey);
+  display: flex; align-items: center; gap: 6px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.skill-tag:hover { background: var(--hover-bg); transform: translateX(4px); }
+.skill-tag .skill-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--gold); flex-shrink: 0;
+}
+
+/* Project card */
+.project-card {
+  background: rgba(247,243,235,0.9);
+  border-radius: 14px; padding: 20px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(184,134,59,0.2);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+.project-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.project-card-title {
+  font-family: var(--font-serif); font-size: 16px;
+  font-weight: 700; color: var(--black); margin-bottom: 6px;
+}
+.project-card-year {
+  font-family: var(--font-mono); font-size: 10px; color: var(--accent);
+  letter-spacing: 1px; margin-bottom: 8px;
+}
+.project-card-desc {
+  font-size: 12px; line-height: 1.7; color: var(--dark-grey);
+  margin-bottom: 10px;
+}
+.tech-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tech-tag {
+  font-family: var(--font-mono); font-size: 9px;
+  background: rgba(184,134,59,0.1); color: var(--coffee);
+  border: 1px solid rgba(184,134,59,0.2);
+  padding: 2px 8px; border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+/* Philosophy quote */
+.philosophy-note {
+  background: linear-gradient(135deg, #FFF9F0, #FFF5E8);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  padding: 16px 20px;
+  margin: 16px 0;
+  position: relative;
+}
+.philosophy-note::before {
+  content: '"';
+  font-family: var(--font-serif); font-size: 60px;
+  color: rgba(184,134,59,0.15);
+  position: absolute; top: -8px; left: 10px;
+  line-height: 1;
+}
+.philosophy-text {
+  font-family: var(--font-hand); font-size: 16px;
+  line-height: 1.7; color: var(--coffee);
+  position: relative; z-index: 1;
+}
+
+/* Education card */
+.edu-card {
+  background: rgba(255,253,248,0.95);
+  border-radius: 12px; padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(184,134,59,0.18);
+  box-shadow: var(--shadow-sm);
+}
+.edu-card-institution {
+  font-family: var(--font-serif); font-size: 15px;
+  font-weight: 700; color: var(--black);
+}
+.edu-card-degree {
+  font-size: 12px; color: var(--dark-grey); margin-top: 2px;
+}
+.edu-card-meta {
+  display: flex; gap: 16px; margin-top: 8px; flex-wrap: wrap;
+}
+.edu-meta-item {
+  font-family: var(--font-mono); font-size: 10px; color: var(--accent);
+}
+.edu-cgpa {
+  font-family: var(--font-serif); font-size: 20px; font-weight: 700;
+  color: var(--gold); margin-top: 6px;
+}
+
+/* Cert card */
+.cert-card {
+  background: rgba(247,243,235,0.95);
+  border: 1.5px solid rgba(184,134,59,0.25);
+  border-radius: 10px; padding: 14px;
+  margin-bottom: 10px;
+  display: flex; align-items: flex-start; gap: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cert-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.cert-badge {
+  width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--gold), var(--coffee));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: white;
+}
+.cert-name { font-size: 12.5px; font-weight: 600; color: var(--black); }
+.cert-provider { font-family: var(--font-mono); font-size: 10px; color: var(--accent); margin-top: 2px; }
+
+/* Workshop timeline */
+.workshop-item {
+  display: flex; gap: 14px; margin-bottom: 18px;
+  padding: 14px;
+  background: rgba(255,253,248,0.9);
+  border-radius: 10px;
+  border: 1px solid rgba(184,134,59,0.15);
+}
+.workshop-icon {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--coffee));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.workshop-title { font-size: 13px; font-weight: 600; color: var(--black); }
+.workshop-host { font-size: 11px; color: var(--dark-grey); margin-top: 2px; }
+.workshop-year { font-family: var(--font-mono); font-size: 10px; color: var(--accent); margin-top: 2px; }
+
+/* Achievement counter */
+.achievements-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  margin-top: 8px;
+}
+.achievement-item {
+  background: rgba(184,134,59,0.08);
+  border: 1px solid rgba(184,134,59,0.2);
+  border-radius: 10px; padding: 12px 8px;
+  text-align: center;
+}
+.achievement-val {
+  font-family: var(--font-serif); font-size: 24px; font-weight: 700;
+  color: var(--gold);
+}
+.achievement-label {
+  font-size: 9.5px; color: var(--dark-grey);
+  margin-top: 3px; line-height: 1.3;
+}
+
+/* Contact page */
+.contact-letter {
+  background: #FFFDF8;
+  border: 1px solid rgba(184,134,59,0.2);
+  border-radius: 12px; padding: 28px;
+  margin-top: 12px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+.contact-letter::before {
+  content: '';
+  position: absolute; top: -1px; left: 40px; right: 40px; height: 3px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+.contact-info-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 12px; font-size: 13px; color: var(--dark-grey);
+}
+.contact-icon {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(184,134,59,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; flex-shrink: 0;
+}
+
+/* Contact Form */
+.form-group { margin-bottom: 14px; }
+.form-label {
+  font-family: var(--font-btn); font-size: 10px;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--coffee); display: block; margin-bottom: 5px;
+}
+.form-input {
+  width: 100%; border: none; border-bottom: 1.5px solid rgba(184,134,59,0.3);
+  background: transparent; padding: 6px 2px;
+  font-family: var(--font-body); font-size: 13px; color: var(--black);
+  outline: none; transition: border-color 0.2s ease;
+}
+.form-input:focus { border-color: var(--gold); }
+.form-textarea { resize: none; min-height: 70px; display: block; }
+.form-submit {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-btn); font-size: 11px;
+  letter-spacing: 2px; text-transform: uppercase;
+  background: var(--gold); color: #fff;
+  border: none; border-radius: 10px; padding: 12px 24px;
+  cursor: pointer; margin-top: 8px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.form-submit:hover { background: var(--coffee); transform: translateY(-2px); }
+
+/* Leadership card */
+.leadership-card {
+  background: linear-gradient(135deg, rgba(184,134,59,0.1), rgba(139,94,60,0.08));
+  border: 1.5px solid rgba(184,134,59,0.25);
+  border-radius: 14px; padding: 20px;
+  margin-bottom: 14px;
+}
+.leadership-role {
+  font-family: var(--font-serif); font-size: 17px;
+  font-weight: 700; color: var(--black);
+}
+.leadership-event {
+  font-size: 12px; color: var(--dark-grey); margin-top: 3px;
+}
+.checklist { list-style: none; margin-top: 12px; }
+.checklist li {
+  font-size: 12px; color: var(--dark-grey);
+  padding: 3px 0; display: flex; align-items: flex-start; gap: 7px;
+}
+.checklist li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+
+/* Internship */
+.internship-company {
+  font-family: var(--font-serif); font-size: 22px; font-weight: 700;
+  color: var(--black); margin-bottom: 3px;
+}
+.internship-role {
+  font-size: 13px; color: var(--dark-grey);
+}
+.internship-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(184,134,59,0.12); border: 1px solid rgba(184,134,59,0.25);
+  border-radius: 20px; padding: 4px 12px;
+  font-family: var(--font-mono); font-size: 10px; color: var(--coffee);
+  margin-top: 8px; margin-right: 6px;
+}
+
+/* Back cover */
+.back-cover-text {
+  font-family: var(--font-serif); font-size: 22px; font-weight: 700;
+  color: var(--accent); text-align: center; margin-bottom: 8px;
+}
+.back-cover-body {
+  font-family: var(--font-hand); font-size: 18px; color: rgba(198,156,109,0.85);
+  text-align: center; line-height: 2;
+}
+.back-cover-cta {
+  display: flex; gap: 12px; justify-content: center; margin-top: 32px;
+  flex-wrap: wrap;
+}
+.back-cta-btn {
+  font-family: var(--font-btn); font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 10px 20px; border-radius: 8px;
+  cursor: pointer; text-decoration: none;
+  border: 1.5px solid rgba(198,156,109,0.5); color: rgba(198,156,109,0.85);
+  background: rgba(184,134,59,0.1);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.back-cta-btn:hover { background: rgba(184,134,59,0.25); border-color: var(--accent); }
+
+/* ============================================================
+   RECRUITER MODE
+   ============================================================ */
+#recruiter-view {
+  display: none;
+  min-height: 100vh;
+  background: var(--cream);
+}
+#recruiter-view.visible { display: block; }
+
+.recruiter-hero {
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--cream) 0%, #F0EAD8 100%);
+  display: flex; align-items: center;
+  padding: 80px 10%;
+  position: relative; overflow: hidden;
+}
+.recruiter-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 80% 50%, rgba(184,134,59,0.08) 0%, transparent 50%);
+}
+.rh-tag {
+  font-family: var(--font-btn); font-size: 11px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 20px; display: block;
+}
+.rh-name {
+  font-family: var(--font-serif); font-size: 72px; font-weight: 800;
+  color: var(--black); line-height: 1;
+  margin-bottom: 16px;
+}
+.rh-name span { color: var(--gold); }
+.rh-tagline {
+  font-size: 18px; color: var(--dark-grey);
+  max-width: 480px; line-height: 1.7; margin-bottom: 40px;
+}
+.rh-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.rh-btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-btn); font-size: 12px;
+  letter-spacing: 2px; text-transform: uppercase;
+  background: var(--gold); color: #fff;
+  border: none; border-radius: 12px; padding: 14px 28px;
+  cursor: pointer; text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.rh-btn-primary:hover { background: var(--coffee); transform: translateY(-2px); }
+.rh-btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-btn); font-size: 12px;
+  letter-spacing: 2px; text-transform: uppercase;
+  background: transparent; color: var(--gold);
+  border: 2px solid var(--gold); border-radius: 12px; padding: 12px 28px;
+  cursor: pointer; text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.rh-btn-secondary:hover { background: var(--hover-bg); transform: translateY(-2px); }
+
+.recruiter-section {
+  padding: 96px 10%;
+  border-top: 1px solid rgba(184,134,59,0.15);
+}
+.recruiter-section:nth-child(even) { background: #F0EAD8; }
+.rs-title {
+  font-family: var(--font-serif); font-size: 40px; font-weight: 700;
+  color: var(--black); margin-bottom: 8px;
+}
+.rs-subtitle {
+  font-family: var(--font-hand); font-size: 18px; color: var(--accent);
+  margin-bottom: 48px;
+}
+
+.recruiter-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.recruiter-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+.rs-card {
+  background: var(--paper);
+  border-radius: var(--radius-card);
+  padding: 28px;
+  border: 1px solid rgba(184,134,59,0.15);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.rs-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+
+.rs-project-card {
+  background: var(--paper);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  border: 1px solid rgba(184,134,59,0.15);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.rs-project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.rs-project-number {
+  font-family: var(--font-mono); font-size: 11px; color: var(--accent);
+  letter-spacing: 2px; margin-bottom: 16px;
+}
+.rs-project-title {
+  font-family: var(--font-serif); font-size: 22px; font-weight: 700;
+  color: var(--black); margin-bottom: 12px;
+}
+.rs-project-desc {
+  font-size: 14px; line-height: 1.8; color: var(--dark-grey);
+  margin-bottom: 20px;
+}
+
+.rs-skills-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+.rs-skill-tag {
+  font-family: var(--font-mono); font-size: 11px;
+  background: rgba(184,134,59,0.08);
+  border: 1px solid rgba(184,134,59,0.2);
+  color: var(--coffee); padding: 6px 14px; border-radius: 20px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.rs-skill-tag:hover { background: rgba(184,134,59,0.2); transform: translateY(-2px); }
+
+.recruiter-footer {
+  background: var(--black);
+  padding: 64px 10%; text-align: center;
+  color: var(--warm-grey);
+}
+.footer-title {
+  font-family: var(--font-serif); font-size: 36px;
+  color: var(--accent); margin-bottom: 16px;
+}
+.footer-links { display: flex; gap: 24px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+.footer-link {
+  font-family: var(--font-btn); font-size: 11px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--warm-grey);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.footer-link:hover { color: var(--accent); }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+.fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.5s ease forwards; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.page-enter { animation: pageEnter 0.4s ease forwards; }
+@keyframes pageEnter {
+  from { opacity: 0; transform: rotateY(-5deg); }
+  to { opacity: 1; transform: rotateY(0); }
+}
+
+/* Stagger for children */
+.stagger-children > * {
+  opacity: 0;
+  animation: fadeInUp 0.5s ease forwards;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.7s; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  #closed-book { width: 420px; height: 560px; }
+  .book-cover { width: 420px; height: 560px; }
+  #open-book { width: 820px; height: 560px; }
+  .book-page { width: 400px; height: 560px; }
+  .cover-name { font-size: 44px; }
+}
+@media (max-width: 880px) {
+
+  #open-book{
+      width:100%;
+      height:auto;
+      flex-direction:row;
+      overflow-x:auto;
+      overflow-y:hidden;
+      -webkit-overflow-scrolling:touch;
+  }
+
+  .book-page{
+      width:400px;
+      min-width:400px;
+      height:auto;
+  }
+
+  .book-page.right-page{
+      display:block !important;
+  }
+
+  .book-open-spine{
+      display:none;
+  }
+
+  .bookmarks-rail{
+      display:none;
+  }
+}
+@media (max-width: 500px) {
+  #closed-book { width: 320px; height: 440px; }
+  .book-cover { width: 320px; height: 440px; }
+  .cover-name { font-size: 34px; }
+  #open-book { width: 340px; height: 560px; }
+  .book-page { width: 340px; height: 560px; padding: 32px 24px; }
+  .recruiter-grid-2 { grid-template-columns: 1fr; }
+  .recruiter-grid-3 { grid-template-columns: 1fr; }
+  .rh-name { font-size: 48px; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* Section scroll animation for recruiter mode */
+.rs-observe {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.rs-observe.visible { opacity: 1; transform: translateY(0); }
+
+/* About page photo */
+..about-layout{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+}
+
+.journey-content{
+    flex:1;
+    min-width:0;
+}
+
+.about-photo-wrapper{
+    width:180px;
+    flex-shrink:0;
+}
+
+.about-photo{
+    width:100%;
+    height:auto;
+    border-radius:18px;
+    object-fit:cover;
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+/* Recruiter hero photo */
+.rh-photo {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 280px;
+  height: 340px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+  object-fit: cover;
+  object-position: top;
+  z-index: 1;
+}
+
+/* Mobile */
+@media (max-width: 1000px) {
+
+  .rh-photo{
+    position: static;
+    transform: none;
+    display: block;
+    width: 180px;
+    height: 220px;
+    margin: 30px auto 0;
+  }
+
+  .recruiter-hero{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+}
+
+/* Github section in recruiter */
+.github-stats-bar {
+  display: flex; gap: 20px; flex-wrap: wrap; margin-top: 16px;
+}
+.github-stat {
+  display: flex; flex-direction: column; align-items: center;
+  background: rgba(184,134,59,0.08);
+  border: 1px solid rgba(184,134,59,0.2);
+  border-radius: 10px; padding: 12px 20px; min-width: 80px;
+}
+.github-stat-val { font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: var(--gold); }
+.github-stat-label { font-size: 10px; color: var(--dark-grey); margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor">
+  <div class="cursor-ring"></div>
+  <div class="cursor-dot"></div>
+</div>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+  <div class="loading-book">
+    <div class="loading-book-cover">
+      <div class="loading-book-spine"></div>
+      <div class="loading-book-title">Journey of<br>GOPIKA M</div>
+    </div>
+  </div>
+  <div class="loading-text">
+    <span class="of">Journey of</span>
+    <span class="name">GOPIKA M</span>
+  </div>
+  <div class="loading-dots">
+    <div class="loading-dot"></div>
+    <div class="loading-dot"></div>
+    <div class="loading-dot"></div>
+  </div>
+</div>
+
+<!-- Mode Switcher -->
+<div class="mode-switcher" id="mode-switcher" style="display:none">
+  <span class="mode-label" id="mode-label">Story Mode</span>
+  <div class="mode-toggle" id="mode-toggle" onclick="toggleMode()" role="switch" aria-checked="false" aria-label="Toggle between Story Mode and Recruiter Mode"></div>
+</div>
+
+<!-- ============================================================
+     DESK SCENE BACKGROUND
+     ============================================================ -->
+<div id="desk-scene">
+  <div class="window-light"></div>
+  <div class="desk-surface">
+    <div class="desk-grain"></div>
+  </div>
+  <!-- Decorative objects -->
+  <div class="desk-object coffee-mug"></div>
+  <div class="desk-object pencil"></div>
+  <div class="desk-object plant-pot">
+    <div class="plant-leaves">🌿</div>
+    <div class="plant-body"></div>
+  </div>
+  <!-- Floating particles -->
+  <div class="floating-particle" style="left:15%;top:80%;animation-duration:12s;animation-delay:0s;"></div>
+  <div class="floating-particle" style="left:30%;top:90%;animation-duration:15s;animation-delay:3s;width:4px;height:4px;"></div>
+  <div class="floating-particle" style="left:60%;top:85%;animation-duration:10s;animation-delay:1s;"></div>
+  <div class="floating-particle" style="left:75%;top:88%;animation-duration:18s;animation-delay:5s;width:2px;height:2px;"></div>
+  <div class="floating-particle" style="left:90%;top:92%;animation-duration:14s;animation-delay:2s;"></div>
+</div>
+
+<!-- ============================================================
+     BOOK WORLD
+     ============================================================ -->
+<div id="book-world">
+  <div id="book-container">
+
+    <!-- CLOSED BOOK -->
+    <div id="closed-book">
+      <!-- Spine -->
+      <div class="book-spine">
+        <span class="spine-text">GOPIKA M • JOURNEY</span>
+      </div>
+
+      <!-- Cover -->
+      <div class="book-cover" id="book-cover-face">
+        <div class="cover-border">
+          <div class="cover-border-inner"></div>
+        </div>
+
+        <!-- Decorative butterflies -->
+        <div class="cover-butterfly">🦋</div>
+        <div class="cover-butterfly">🦋</div>
+
+        <!-- Coffee stain -->
+        <div class="cover-coffee-stain"></div>
+
+        <!-- Title area -->
+        <div class="cover-content">
+          <p class="cover-subtitle-top">Journey of</p>
+          <h1 class="cover-name">GOPIKA&nbsp;<span class="cover-name-m">M</span></h1>
+          <div class="cover-divider"></div>
+          <div class="cover-roles">
+            <span class="cover-role">Computer Science Engineering</span>
+            <span class="cover-role">Full Stack Developer</span>
+            <span class="cover-role">Blockchain - Honours </span>
+          </div>
+        </div>
+
+        <!-- Social Icons -->
+        <div class="cover-social-row">
+          <a href="https://github.com/Gopikakaruppaiah" target="_blank" class="social-icon-btn" title="Visit GitHub" aria-label="Visit Gopika's GitHub profile">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/gopika-m-764715287" target="_blank" class="social-icon-btn" title="Connect on LinkedIn" aria-label="Connect with Gopika on LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </div>
+
+        <!-- Bottom links -->
+        <div class="cover-links">
+          <button class="cover-link-btn" onclick="goToPage(4)" aria-label="Go to About chapter">About</button>
+          <span class="cover-links-sep">·</span>
+          <button class="cover-link-btn" onclick="goToPage(10)" aria-label="Go to Projects chapter">Projects</button>
+          <span class="cover-links-sep">·</span>
+          <button class="cover-link-btn" onclick="goToPage(18)" aria-label="Go to Contact chapter">Contact</button>
+        </div>
+
+        <!-- Bookmark Ribbon -->
+        <div class="bookmark-ribbon" onclick="openBook()" role="button" aria-label="Open the portfolio book">
+          <span class="bookmark-text">Open Story</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPEN BOOK -->
+    <div id="open-book">
+      <div class="book-open-spine"></div>
+      <div class="book-pages-container" id="pages-container">
+        <!-- Left Page -->
+        <div class="book-page left-page active" id="left-page">
+          <div class="page-content" id="left-content"></div>
+          <span class="page-number left" id="left-page-num">— 1 —</span>
+        </div>
+        <!-- Right Page -->
+        <div class="book-page right-page active" id="right-page">
+          <div class="page-content" id="right-content"></div>
+          <span class="page-number right" id="right-page-num">— 2 —</span>
+        </div>
+      </div>
+
+      <!-- Bookmark tabs -->
+      <div class="bookmarks-rail" id="bookmarks-rail">
+        <div class="bk-tab" onclick="goToPage(2)" role="button" aria-label="Go to Welcome">Welcome</div>
+        <div class="bk-tab" onclick="goToPage(4)" role="button" aria-label="Go to About">About</div>
+        <div class="bk-tab" onclick="goToPage(8)" role="button" aria-label="Go to Skills">Skills</div>
+        <div class="bk-tab" onclick="goToPage(10)" role="button" aria-label="Go to Projects">Projects</div>
+        <div class="bk-tab" onclick="goToPage(16)" role="button" aria-label="Go to Experience">Exp</div>
+        <div class="bk-tab" onclick="goToPage(18)" role="button" aria-label="Go to Contact">Contact</div>
+      </div>
+
+      <!-- Page navigation -->
+      <div class="page-nav left">
+        <button class="page-nav-btn" onclick="prevPage()" aria-label="Previous page">←</button>
+      </div>
+      <div class="page-nav right">
+        <button class="page-nav-btn" onclick="nextPage()" aria-label="Next page">→</button>
+      </div>
+    </div>
+
+  </div><!-- /book-container -->
+</div><!-- /book-world -->
+
+<!-- ============================================================
+     RECRUITER VIEW
+     ============================================================ -->
+<div id="recruiter-view">
+
+  <!-- Hero -->
+  <section class="recruiter-hero">
+    <div style="position:relative;z-index:1;max-width:600px;">
+      <span class="rh-tag">Computer Science Engineering </span>
+      <h1 class="rh-name">Gopika<br><span>M.</span></h1>
+      <p class="rh-tagline">Full Stack Developer & Blockchain Honours building real-world solutions through code, curiosity, and continuous learning.</p>
+      <div class="rh-actions">
+        <a href="#" onclick="downloadResume(event)" class="rh-btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Resume
+        </a>
+        <a href="https://github.com/Gopikakaruppaiah" target="_blank" class="rh-btn-secondary">
+          View GitHub
+        </a>
+      </div>
+    </div>
+    <img src="Gopika M Resume.pdf" alt="" style="display:none"><!-- placeholder; replace src below with your photo path -->
+    <img src="images/gopika-photo.jpg" alt="Gopika M — Professional Photo" class="rh-photo">  </section>
+
+  <!-- About -->
+  <section class="recruiter-section rs-observe">
+    <h2 class="rs-title">About Me</h2>
+    <p class="rs-subtitle">"Every great journey starts with curiosity."</p>
+    <div class="recruiter-grid-2">
+      <div>
+        <p style="font-size:15px;line-height:1.9;color:var(--dark-grey);margin-bottom:20px;">
+          I'm Gopika M, a Computer Science Engineering student at Dr. N.G.P Institute of Technology, Coimbatore, pursuing an additional Honours Degree in Blockchain Technology. With a CGPA of 8.27 in CSE and 8.75 in Blockchain, I've consistently pushed myself to learn beyond the classroom.
+        </p>
+        <p style="font-size:15px;line-height:1.9;color:var(--dark-grey);">
+          I enjoy building software that solves real problems — from IoT safety systems to AI-driven financial tools. My internship at Ether Infotech gave me hands-on experience shipping a real product, and every workshop and hackathon has added another layer to my understanding of what it means to be an engineer.
+        </p>
+      </div>
+      <div>
+        <div class="achievements-grid" style="grid-template-columns:repeat(2,1fr);">
+          <div class="achievement-item">
+            <div class="achievement-val" data-target="8.27">0</div>
+            <div class="achievement-label">CSE CGPA</div>
+          </div>
+          <div class="achievement-item">
+            <div class="achievement-val" data-target="8.75">0</div>
+            <div class="achievement-label">Blockchain CGPA</div>
+          </div>
+          <div class="achievement-item">
+            <div class="achievement-val" data-target="3">0</div>
+            <div class="achievement-label">Projects Built</div>
+          </div>
+          <div class="achievement-item">
+            <div class="achievement-val" data-target="5">0</div>
+            <div class="achievement-label">Certificates</div>
+          </div>
+        </div>
+        <div class="stat-chips" style="margin-top:16px;">
+          <span class="stat-chip">🎓 B.E. Computer Science</span>
+          <span class="stat-chip">⛓️ Blockchain Honours</span>
+          <span class="stat-chip">💼 Full Stack Intern</span>
+          <span class="stat-chip">🏆 Event Coordinator</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="recruiter-section rs-observe">
+    <h2 class="rs-title">Education</h2>
+    <p class="rs-subtitle">"Every chapter of learning shaped my future."</p>
+    <div class="recruiter-grid-2" style="gap:20px;">
+      <div class="rs-card">
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent);letter-spacing:1px;margin-bottom:8px;">2023 – PRESENT</div>
+        <div style="font-family:var(--font-serif);font-size:20px;font-weight:700;color:var(--black);margin-bottom:4px;">Dr. N.G.P Institute of Technology</div>
+        <div style="font-size:13px;color:var(--dark-grey);margin-bottom:12px;">B.E. Computer Science and Engineering<br><span style="color:var(--accent);">+ Honours in Blockchain Technology</span></div>
+        <div style="font-family:var(--font-serif);font-size:28px;font-weight:700;color:var(--gold);">8.27 <span style="font-size:14px;color:var(--dark-grey);font-family:var(--font-body);font-weight:400;">/ 10</span></div>
+        <div style="font-size:11px;color:var(--accent);margin-top:2px;">Blockchain CGPA: 8.75</div>
+      </div>
+      <div class="rs-card">
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent);letter-spacing:1px;margin-bottom:8px;">2021 – 2023</div>
+        <div style="font-family:var(--font-serif);font-size:20px;font-weight:700;color:var(--black);margin-bottom:4px;">P.S.G.R Krishnammal Higher Secondary School</div>
+        <div style="font-size:13px;color:var(--dark-grey);margin-bottom:12px;">Higher Secondary Certificate (HSC)</div>
+        <div style="font-family:var(--font-serif);font-size:28px;font-weight:700;color:var(--gold);">72%</div>
+        <div style="font-size:11px;color:var(--accent);margin-top:2px;">Also completed SSLC here · 2021</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="recruiter-section rs-observe">
+    <h2 class="rs-title">Technical Skills</h2>
+    <p class="rs-subtitle">"Skills are built through consistent practice."</p>
+    <div style="margin-bottom:32px;">
+      <h3 style="font-family:var(--font-serif);font-size:16px;margin-bottom:16px;color:var(--coffee);">Key Skills</h3>
+      <div class="rs-skills-cloud">
+        <span class="rs-skill-tag">Java</span>
+        <span class="rs-skill-tag">C</span>
+        <span class="rs-skill-tag">HTML / CSS / JS</span>
+        <span class="rs-skill-tag">DSA</span>
+      </div>
+    </div>
+    <div style="margin-bottom:32px;">
+      <h3 style="font-family:var(--font-serif);font-size:16px;margin-bottom:16px;color:var(--coffee);">Professional Skills</h3>
+      <div class="rs-skills-cloud">
+        <span class="rs-skill-tag">Team Leadership</span>
+        <span class="rs-skill-tag">Critical Thinking</span>
+        <span class="rs-skill-tag">Effective Communication</span>
+        <span class="rs-skill-tag">Problem Solving</span>
+        <span class="rs-skill-tag">Adaptability</span>
+      </div>
+    </div>
+    <div style="margin-bottom:32px;">
+      <h3 style="font-family:var(--font-serif);font-size:16px;margin-bottom:16px;color:var(--coffee);">Project Technologies</h3>
+      <div class="rs-skills-cloud">
+        <span class="rs-skill-tag">IoT</span>
+        <span class="rs-skill-tag">Embedded Systems</span>
+        <span class="rs-skill-tag">Wearable Technology</span>
+        <span class="rs-skill-tag">Mobile Application</span>
+        <span class="rs-skill-tag">Deep Learning</span>
+        <span class="rs-skill-tag">CNN</span>
+        <span class="rs-skill-tag">TensorFlow</span>
+        <span class="rs-skill-tag">Data Analytics</span>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:var(--font-serif);font-size:16px;margin-bottom:16px;color:var(--coffee);">Languages</h3>
+      <div class="rs-skills-cloud">
+        <span class="rs-skill-tag">English</span>
+        <span class="rs-skill-tag">Tamil</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="recruiter-section rs-observe">
+    <h2 class="rs-title">Projects</h2>
+    <p class="rs-subtitle">"Every project began with an idea and became an opportunity to learn."</p>
+    <div style="display:flex;flex-direction:column;gap:24px;">
+      <div class="rs-project-card">
+        <div class="rs-project-number">PROJECT 01 · 2024 · IoT · Embedded Systems</div>
+        <div class="rs-project-title">Border Alert System for Fisherman Safety</div>
+        <div class="rs-project-desc">Developed an IoT-based system to detect maritime border crossings and provide real-time safety alerts to fishermen.</div>
+        <div class="tech-tags">
+          <span class="tech-tag">IoT</span>
+          <span class="tech-tag">Embedded Systems</span>
+        </div>
+        <a href="https://github.com/Gopikakaruppaiah" target="_blank" style="display:inline-block;margin-top:16px;font-family:var(--font-btn);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);text-decoration:none;">View on GitHub →</a>
+      </div>
+      <div class="rs-project-card">
+        <div class="rs-project-number">PROJECT 02 · 2025 · Wearable Technology · Mobile Application · IoT</div>
+        <div class="rs-project-title">Smart Stress Monitoring System</div>
+        <div class="rs-project-desc">Designed and implemented a smart fitness assistant to enhance user workouts and health tracking.</div>
+        <div class="tech-tags">
+          <span class="tech-tag">Wearable Technology</span>
+          <span class="tech-tag">Mobile Application</span>
+          <span class="tech-tag">IoT</span>
+        </div>
+        <a href="https://github.com/Gopikakaruppaiah" target="_blank" style="display:inline-block;margin-top:16px;font-family:var(--font-btn);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);text-decoration:none;">View on GitHub →</a>
+      </div>
+      <div class="rs-project-card">
+        <div class="rs-project-number">PROJECT 03 · 2026 · Deep Learning · CNN · TensorFlow · Data Analytics</div>
+        <div class="rs-project-title">Automatic Smart Investment Decision System for Stock Market</div>
+        <div class="rs-project-desc">Developed an AI-powered stock market prediction system that analyzes historical market data and generates investment recommendations.</div>
+        <div class="tech-tags">
+          <span class="tech-tag">Deep Learning</span>
+          <span class="tech-tag">CNN</span>
+          <span class="tech-tag">TensorFlow</span>
+          <span class="tech-tag">Data Analytics</span>
+        </div>
+        <a href="https://github.com/Gopikakaruppaiah" target="_blank" style="display:inline-block;margin-top:16px;font-family:var(--font-btn);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);text-decoration:none;">View on GitHub →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="recruiter-section rs-observe">
+    <h2 class="rs-title">Experience</h2>
+    <p class="rs-subtitle">"Learning by building real-world software."</p>
+    <div class="recruiter-grid-2">
+      <div class="rs-card">
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent);letter-spacing:1px;margin-bottom:8px;">JUNE 2025 · 15 DAYS · COIMBATORE</div>
+        <div style="font-family:var(--font-serif);font-size:22px;font-weight:700;color:var(--black);margin-bottom:4px;">Ether Infotech</div>
+        <div style="font-size:13px;color:var(--dark-grey);margin-bottom:16px;">Full Stack Development Intern</div>
+        <p style="font-size:13px;line-height:1.8;color:var(--dark-grey);margin-bottom:16px;">Developed a Job Application Portal during the internship using full-stack technologies, providing efficient job posting, application management, and user profile functionalities.</p>
+        <div class="rs-skills-cloud">
+          <span class="rs-skill-tag">Full Stack Technologies</span>
+        </div>
+      </div>
+      <div>
+        <div class="rs-card" style="margin-bottom:16px;">
+          <div style="font-family:var(--font-serif);font-size:18px;font-weight:700;color:var(--black);margin-bottom:8px;">Executive Coordinator</div>
+          <div style="font-size:13px;color:var(--dark-grey);margin-bottom:4px;">Treasure Hunt Event · Kanam 26</div>
+          <div style="font-size:12px;color:var(--dark-grey);margin-bottom:4px;">National Level Intercollegiate Techno-Cultural Sports Fest<br>Dr. N.G.P. Institute of Technology</div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent);">2026</div>
+        </div>
+        <div class="rs-card">
+          <div style="font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--black);margin-bottom:10px;">Workshops Attended</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+            <li style="font-size:12px;color:var(--dark-grey);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);">◆</span><span>Arduino Robotics Workshop — SNS College of Technology, Coimbatore (2023)</span></li>
+            <li style="font-size:12px;color:var(--dark-grey);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);">◆</span><span>IEEE SPS Regional Meeting on Machine Learning for Signal Processing Applications — Kumaraguru College of Technology (2024)</span></li>
+            <li style="font-size:12px;color:var(--dark-grey);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);">◆</span><span>Mastering AI: From Theory to Practice (TECHNOTRONZ'24) — PSG College of Technology (2024)</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="recruiter-section rs-observe">
+    <h2 class="rs-title">Certifications</h2>
+    <p class="rs-subtitle">"Learning never stops."</p>
+    <div class="recruiter-grid-3">
+      <div class="rs-card" style="text-align:center;">
+        <div style="font-size:36px;margin-bottom:12px;">🏅</div>
+        <div style="font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--black);margin-bottom:4px;">MathWorks</div>
+        <div style="font-size:12px;color:var(--dark-grey);">MathWorks Onramp Certification</div>
+      </div>
+      <div class="rs-card" style="text-align:center;">
+        <div style="font-size:36px;margin-bottom:12px;">🏅</div>
+        <div style="font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--black);margin-bottom:4px;">Bentley</div>
+        <div style="font-size:12px;color:var(--dark-grey);">Bentley ProjectWise fundamentalsCertification</div>
+      </div>
+      <div class="rs-card" style="text-align:center;">
+        <div style="font-size:36px;margin-bottom:12px;">🏅</div>
+        <div style="font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--black);margin-bottom:4px;">LinkedIn Learning</div>
+        <div style="font-size:12px;color:var(--dark-grey);">LinkedIn Learning Certification</div>
+      </div>
+      <div class="rs-card" style="text-align:center;">
+        <div style="font-size:36px;margin-bottom:12px;">🏅</div>
+        <div style="font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--black);margin-bottom:4px;">NPTEL</div>
+        <div style="font-size:12px;color:var(--dark-grey);">Cloud Computing · 2025</div>
+      </div>
+      <div class="rs-card" style="text-align:center;">
+        <div style="font-size:36px;margin-bottom:12px;">🏅</div>
+        <div style="font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--black);margin-bottom:4px;">Coursera</div>
+        <div style="font-size:12px;color:var(--dark-grey);">Advanced Statistical Analysis and Tools · 2025</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="recruiter-section rs-observe" id="rs-contact">
+    <h2 class="rs-title">Let's Connect</h2>
+    <p class="rs-subtitle">"Open to internships, collaborations, and exciting opportunities."</p>
+    <div class="recruiter-grid-2">
+      <div>
+        <p style="font-size:15px;line-height:1.9;color:var(--dark-grey);margin-bottom:28px;">Whether you're a recruiter, developer, mentor, or collaborator — I'd love to connect and talk about exciting opportunities in full stack development, AI, or blockchain.</p>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--dark-grey);">
+            <div class="contact-icon">📍</div> Coimbatore
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--dark-grey);">
+            <div class="contact-icon">📞</div> 7200518275
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--dark-grey);">
+            <div class="contact-icon">✉️</div> gopikakaruppaiah15@gmail.com
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;">
+          <a href="https://github.com/Gopikakaruppaiah" target="_blank" class="rh-btn-secondary" style="padding:10px 20px;font-size:10px;">GitHub</a>
+          <a href="https://www.linkedin.com/in/gopika-m-764715287" target="_blank" class="rh-btn-secondary" style="padding:10px 20px;font-size:10px;">LinkedIn</a>
+          <a href="#" onclick="downloadResume(event)" class="rh-btn-primary" style="padding:10px 20px;font-size:10px;">Resume</a>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--paper);border-radius:var(--radius-card);padding:32px;border:1px solid rgba(184,134,59,0.15);box-shadow:var(--shadow-sm);">
+          <h3 style="font-family:var(--font-serif);font-size:20px;font-weight:700;margin-bottom:20px;color:var(--black);">Send a Message</h3>
+          <div id="rs-contact-form">
+            <div class="form-group">
+              <label class="form-label" for="rs-name">Full Name</label>
+              <input class="form-input" type="text" id="rs-name" placeholder="Your name" autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rs-email">Email</label>
+              <input class="form-input" type="email" id="rs-email" placeholder="your@email.com" autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rs-msg">Message</label>
+              <textarea class="form-input form-textarea" id="rs-msg" placeholder="Your message..." rows="4"></textarea>
+            </div>
+            <button class="form-submit" onclick="submitContactForm('rs')">
+              Send Message
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+          <div id="rs-form-success" style="display:none;text-align:center;padding:20px;">
+            <div style="font-size:40px;margin-bottom:12px;">✉️</div>
+            <div style="font-family:var(--font-serif);font-size:18px;color:var(--coffee);font-weight:700;">Message Sent!</div>
+            <div style="font-size:13px;color:var(--dark-grey);margin-top:6px;">I'll get back to you soon.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="recruiter-footer">
+    <div class="footer-title">Journey of Gopika M</div>
+    <p style="font-size:14px;opacity:0.6;max-width:400px;margin:0 auto;line-height:1.8;">
+      Every page of this portfolio represents a lesson learned, a challenge overcome, and a step closer to becoming the engineer I aspire to be.
+    </p>
+    <div class="footer-links">
+      <a href="https://github.com/Gopikakaruppaiah" target="_blank" class="footer-link">GitHub</a>
+      <a href="https://www.linkedin.com/in/gopika-m-764715287" target="_blank" class="footer-link">LinkedIn</a>
+      <a href="#" onclick="downloadResume(event)" class="footer-link">Resume</a>
+    </div>
+    <p style="font-size:11px;opacity:0.3;margin-top:32px;font-family:var(--font-mono);">© 2026 Gopika M. All rights reserved.</p>
+  </footer>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ============================================================
+   CURSOR
+   ============================================================ */
+const cursorEl = document.getElementById('cursor');
+const cursorRing = cursorEl.querySelector('.cursor-ring');
+const cursorDot = cursorEl.querySelector('.cursor-dot');
+let cx = 0, cy = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  cx = e.clientX; cy = e.clientY;
+  cursorDot.style.left = cx + 'px';
+  cursorDot.style.top = cy + 'px';
+});
+
+(function animateCursor() {
+  rx += (cx - rx) * 0.12;
+  ry += (cy - ry) * 0.12;
+  cursorRing.style.left = rx + 'px';
+  cursorRing.style.top = ry + 'px';
+  requestAnimationFrame(animateCursor);
+})();
+
+document.addEventListener('mouseover', e => {
+  if (e.target.matches('a,button,[role="button"],[onclick],.bk-tab,.toc-item,.project-card,.sticky-note,.cert-card')) {
+    document.body.classList.add('cursor-hover');
+  }
+});
+document.addEventListener('mouseout', e => {
+  if (e.target.matches('a,button,[role="button"],[onclick],.bk-tab,.toc-item,.project-card,.sticky-note,.cert-card')) {
+    document.body.classList.remove('cursor-hover');
+  }
+});
+
+/* ============================================================
+   BOOK 3D TILT
+   ============================================================ */
+const bookContainer = document.getElementById('book-container');
+document.addEventListener('mousemove', e => {
+  const dx = (e.clientX / window.innerWidth - 0.5) * 8;
+  const dy = (e.clientY / window.innerHeight - 0.5) * -6;
+  bookContainer.style.transform = `rotateY(${dx}deg) rotateX(${dy}deg)`;
+});
+
+/* ============================================================
+   PAGE CONTENT DATA
+   ============================================================ */
+const pages = [
+  // Page 0 is the closed book (cover) — handled separately
+  // Pages start at index 1 (spreads)
+
+  // Spread 1: Welcome + Contents (pages 1-2)
+  {
+    left: `
+      <div class="page-content stagger-children">
+        <div class="welcome-initial">Welcome.</div>
+        <div style="font-family:var(--font-hand);font-size:18px;color:var(--accent);margin-top:4px;">— a letter to the reader</div>
+        <div class="welcome-body">
+          This is not just my portfolio.<br><br>
+          <em>This is the story of my journey</em>
+          as a Computer Science Engineering student — every project that taught me something new, every challenge that made me stronger, and every milestone that brought me one step closer to the engineer I want to become.<br><br>
+          <em>Every project,</em>
+          <em>every challenge,</em>
+          <em>every achievement,</em>
+          <em>and every lesson</em>
+          has shaped who I am today.<br><br>
+          Thank you for taking the time to read my journey.
+        </div>
+        <button class="continue-btn" onclick="nextPage()">Continue Reading →</button>
+      </div>
+    `,
+    right: `
+      <div class="page-content stagger-children">
+        <div class="toc-title">Contents</div>
+        ${[
+          ['01','About Me','4'],
+          ['02','Education','6'],
+          ['03','Technical Skills','8'],
+          ['04','Projects','10'],
+          ['05','Internship','16'],
+          ['06','Certifications','17'],
+          ['07','Workshops','18'],
+          ['08','Leadership','19'],
+          ['09','Contact','20'],
+        ].map(([n,t,p]) => `
+          <div class="toc-item" onclick="goToPage(${parseInt(p)})" role="button" aria-label="Go to ${t}, page ${p}">
+            <span class="toc-num">${n}</span>
+            <span class="toc-item-title">${t}</span>
+            <span class="toc-dots"></span>
+            <span class="toc-page-num">${p}</span>
+          </div>
+        `).join('')}
+      </div>
+    `
+  },
+
+  // Spread 2: About (pages 3-4)
+  {
+    left: `
+      <div class="page-content stagger-children">
+        <div class="section-heading">About Me</div>
+        <div class="section-subheading">"Every great journey starts with curiosity."</div>
+        <p class="about-intro">
+          My name is <strong>Gopika M</strong>, and I'm a motivated and enthusiastic Computer Science Engineering student at Dr. N.G.P. Institute of Technology, Coimbatore — with a CGPA of 8.27 and pursuing an Honours Degree in Blockchain Technology with a CGPA of 8.75.
+        </p>
+        <p class="about-intro">
+          I am seeking a challenging position in a reputable organization to utilize my abilities, gain practical experience, and build a successful professional career.
+        </p>
+        <div class="stat-chips">
+          <span class="stat-chip">CGPA <span class="stat-val">8.27</span></span>
+          <span class="stat-chip">Blockchain <span class="stat-val">8.75</span></span>
+          <span class="stat-chip">Projects <span class="stat-val">3+</span></span>
+          <span class="stat-chip">Internship <span class="stat-val">1</span></span>
+        </div>
+        <div style="margin-top:16px;">
+          <div style="font-family:var(--font-serif);font-size:14px;font-weight:700;color:var(--coffee);margin-bottom:8px;">Areas of Interest</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${['Web Development','Emerging Technologies','Event Management','Leadership & Team Coordination'].map(s =>
+              '<span style="background:rgba(184,134,59,0.1);border:1px solid rgba(184,134,59,0.2);border-radius:20px;padding:4px 10px;font-size:11px;font-family:var(--font-mono);color:var(--coffee);">' + s + '</span>'
+            ).join('')}
+          </div>
+        </div>
+      </div>
+    `,
+right: `
+<div class="page-content stagger-children">
+
+    <div class="about-layout">
+
+        <div class="journey-content">
+
+            <div style="font-family:var(--font-serif);font-size:15px;font-weight:700;color:var(--coffee);margin-bottom:12px;">
+                My Journey
+            </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-year">2021</div>
+          <div class="timeline-title">Completed SSLC</div>
+          <div class="timeline-sub">
+            P.S.G.R Krishnammal Higher Secondary School
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2023</div>
+          <div class="timeline-title">Completed HSC · 72%</div>
+          <div class="timeline-sub">
+            P.S.G.R Krishnammal Higher Secondary School
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2023</div>
+          <div class="timeline-title">Started Engineering</div>
+          <div class="timeline-sub">
+            B.E. Computer Science + Blockchain Honours<br>
+            Dr. N.G.P. Institute of Technology
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2024</div>
+          <div class="timeline-title">Border Alert IoT Project</div>
+          <div class="timeline-sub">
+            IoT & Embedded Systems
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2025</div>
+          <div class="timeline-title">Full Stack Internship</div>
+          <div class="timeline-sub">
+            Ether Infotech, Coimbatore · June 2025
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="about-photo-wrapper">
+      <img src="images/gopika-photo.jpg"
+           alt="Gopika M"
+           class="about-photo">
+    </div>
+
+  </div>
+
+</div>
+`,
+},
+  // Spread 3: Education (pages 5-6)
+  {
+    left: `
+      <div class="page-content stagger-children">
+        <div class="section-heading">Education</div>
+        <div class="section-subheading">"Every chapter of learning shaped my future."</div>
+        <div class="edu-card">
+          <div class="edu-card-institution">Dr. N.G.P Institute of Technology</div>
+          <div class="edu-card-degree">Bachelor of Engineering · Computer Science and Engineering</div>
+          <div class="edu-card-meta">
+            <span class="edu-meta-item">📅 2023 – Present</span>
+            <span class="edu-meta-item">📍 Coimbatore</span>
+          </div>
+          <div class="edu-cgpa">8.27 <span style="font-size:13px;color:var(--dark-grey);font-family:var(--font-body);font-weight:400;">/ 10 CGPA</span></div>
+        </div>
+        <div class="edu-card" style="border-left:3px solid var(--gold);">
+          <div class="edu-card-institution">Honours Degree — Blockchain Technology</div>
+          <div class="edu-card-degree">Additional Specialization · Same Institution</div>
+          <div class="edu-card-meta">
+            <span class="edu-meta-item">📅 2023 – Present</span>
+          </div>
+          <div class="edu-cgpa">8.75 <span style="font-size:13px;color:var(--dark-grey);font-family:var(--font-body);font-weight:400;">/ 10 CGPA</span></div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-card-institution">P.S.G.R Krishnammal Higher Secondary School</div>
+          <div class="edu-card-degree">HSC · Science Stream · 2023</div>
+          <div class="edu-card-meta">
+            <span class="edu-meta-item">📍 Coimbatore</span>
+          </div>
+          <div class="edu-cgpa">72%</div>
+        </div>
+      </div>
+    `,
+    right: `
+      <div class="page-content stagger-children">
+        <div style="font-family:var(--font-serif);font-size:18px;font-weight:700;color:var(--coffee);margin-bottom:14px;">Core Values</div>
+        <div class="sticky-notes-grid">
+          <div class="sticky-note sticky-yellow">🧩 Problem<br>Solving</div>
+          <div class="sticky-note sticky-peach">📚 Continuous<br>Learning</div>
+          <div class="sticky-note sticky-green">🤝 Team<br>Work</div>
+          <div class="sticky-note sticky-blue">💡 Innovation</div>
+          <div class="sticky-note sticky-yellow">🎯 Discipline</div>
+          <div class="sticky-note sticky-peach">🌱 Adaptability</div>
+          <div class="sticky-note sticky-green">🗣️ Communi-<br>cation</div>
+          <div class="sticky-note sticky-blue">🔍 Critical<br>Thinking</div>
+        </div>
+        <div style="margin-top:20px;">
+          <div style="font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--coffee);margin-bottom:12px;">Currently Exploring</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${['React','Next.js','TypeScript','Node.js','MongoDB','Docker','System Design','AI Engineering','Blockchain'].map(s => 
+              `<span style="background:rgba(184,134,59,0.1);border:1px solid rgba(184,134,59,0.2);border-radius:20px;padding:4px 12px;font-size:11px;font-family:var(--font-mono);color:var(--coffee);">${s}</span>`
+            ).join('')}
+          </div>
+        </div>
+      </div>
+    `
+  },
+
+  // Spread 4: Skills (pages 7-8)
+  {
+    left: `
+      <div class="page-content stagger-children">
+        <div class="section-heading">Skills</div>
+        <div class="section-subheading">"Skills built through consistent practice."</div>
+        <div style="font-size:12px;font-weight:600;color:var(--coffee);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-family:var(--font-btn);">Key Skills</div>
+        <div class="skills-grid" style="margin-bottom:20px;">
+          ${['Java','C','HTML / CSS / JS','DSA'].map(s => '<div class="skill-tag"><span class="skill-dot"></span>' + s + '</div>').join('')}
+        </div>
+        <div style="font-size:12px;font-weight:600;color:var(--coffee);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-family:var(--font-btn);">Professional Skills</div>
+        <div class="skills-grid" style="margin-bottom:20px;">
+          ${['Team Leadership','Critical Thinking','Effective Communication','Problem Solving','Adaptability'].map(s => '<div class="skill-tag" style="font-family:var(--font-hand);font-size:13px;"><span class="skill-dot" style="background:var(--accent);"></span>' + s + '</div>').join('')}
+        </div>
+        <div style="font-size:12px;font-weight:600;color:var(--coffee);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-family:var(--font-btn);">Languages</div>
+        <div class="skills-grid">
+          ${['English','Tamil'].map(s => '<div class="skill-tag"><span class="skill-dot" style="background:var(--accent);"></span>' + s + '</div>').join('')}
+        </div>
+      </div>
+    `,
+    right: `
+      <div class="page-content stagger-children">
+        <div style="font-size:12px;font-weight:600;color:var(--coffee);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-family:var(--font-btn);">Project Technologies</div>
+        <div class="skills-grid" style="margin-bottom:20px;">
+          ${['IoT','Embedded Systems','Wearable Technology','Mobile Application','Deep Learning','CNN','TensorFlow','Data Analytics'].map(s => '<div class="skill-tag"><span class="skill-dot"></span>' + s + '</div>').join('')}
+        </div>
+        <div style="font-size:12px;font-weight:600;color:var(--coffee);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-family:var(--font-btn);">Areas of Interest</div>
+        <div class="sticky-notes-grid">
+          <div class="sticky-note sticky-yellow" style="font-size:12px;">🌐 Web Development</div>
+          <div class="sticky-note sticky-peach" style="font-size:12px;">🚀 Emerging Technologies</div>
+          <div class="sticky-note sticky-green" style="font-size:12px;">🎯 Event Management</div>
+          <div class="sticky-note sticky-blue" style="font-size:12px;">🤝 Leadership & Team Coordination</div>
+        </div>
+      </div>
+    `
+  },
+
+  // Spread 5: Projects Index (pages 9-10)
+  {
+    left: `
+      <div class="page-content stagger-children">
+        <div class="section-heading">Projects</div>
+        <div class="section-subheading">"Every project began with an idea."</div>
+        <p style="font-size:13px;line-height:1.8;color:var(--dark-grey);margin-bottom:20px;">
+          Each of these projects represents a real engineering challenge I tackled — a problem I found worth solving, a technology I wanted to master, and a lesson I carry forward.
+        </p>
+        <div class="project-card" onclick="goToPage(12)">
+          <div class="project-card-year">2024 · IoT · Embedded Systems</div>
+          <div class="project-card-title">Border Alert System for Fisherman Safety</div>
+          <div class="project-card-desc">Developed an IoT-based system to detect maritime border crossings and provide real-time safety alerts to fishermen.</div>
+          <div class="tech-tags">
+            <span class="tech-tag">IoT</span><span class="tech-tag">Embedded Systems</span>
+          </div>
+          <div style="margin-top:10px;font-family:var(--font-btn);font-size:10px;letter-spacing:1.5px;color:var(--gold);">Read Story →</div>
+        </div>
+      </div>
+    `,
+    right: `
+      <div class="page-content stagger-children">
+        <div class="project-card" onclick="goToPage(14)" style="margin-top:0;">
+          <div class="project-card-year">2025 · Wearable Technology · Mobile Application · IoT</div>
+          <div class="project-card-title">Smart Stress Monitoring System</div>
+          <div class="project-card-desc">Designed and implemented a smart fitness assistant to enhance user workouts and health tracking.</div>
+          <div class="tech-tags">
+            <span class="tech-tag">Wearable Technology</span><span class="tech-tag">Mobile Application</span><span class="tech-tag">IoT</span>
+          </div>
+          <div style="margin-top:10px;font-family:var(--font-btn);font-size:10px;letter-spacing:1.5px;color:var(--gold);">Read Story →</div>
+        </div>
+        <div class="project-card" onclick="goToPage(15)">
+          <div class="project-card-year">2026 · Deep Learning · CNN · TensorFlow · Data Analytics</div>
+          <div class="project-card-title">Automatic Smart Investment Decision System for Stock Market</div>
+          <div class="project-card-desc">Developed an AI-powered stock market prediction system that analyzes historical market data and generates investment recommendations.</div>
+          <div class="tech-tags">
+            <span class="tech-tag">Deep Learning</span><span class="tech-tag">CNN</span><span class="tech-tag">TensorFlow</span><span class="tech-tag">Data Analytics</span>
+          </div>
+          <div style="margin-top:10px;font-family:var(--font-btn);font-size:10px;letter-spacing:1.5px;color:var(--gold);">Read Story →</div>
+        </div>
+      </div>
+    `
+  },
+
+  // Spread 6: Project 1 Detail (pages 11-12)
+  {
+    left: `
+      <div class="page-content stagger-children">
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent);letter-spacing:2px;margin-bottom:6px;">PROJECT 01 · 2024</div>
+        <div class="section-heading" style="font-size:22px;">Border Alert System<br>for Fisherman Safety</div>
+        <div style="font-family:var(--font-hand);font-size:15px;color:var(--accent);margin-bottom:16px;">IoT · Embedded Systems · GPS</div>
+        <div class="philosophy-note">
+          <div class="philosophy-text" style="font-size:14px;">
+            Fishermen crossing maritime borders face dangerous consequences. Technology should protect lives.
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <div style="font-size:12px;font-weight:700;color:var(--coffee);margin-bottom:8px;font-family:var(--font-btn);letter-spacing:1px;text-transform:uppercase;">The Problem</div>
+          <p style="font-size:12.5px;line-height:1.8;color:var(--dark-grey);">Fishermen frequently — and often unknowingly — cross international maritime borders, leading to arrests, vessel seizures, and safety risks. Existing solutions require expensive hardware and expert operation.</p>
+        </div>
+        <div style="margin-top:14px;">
+          <div style="font-size:12px;font-weight:700;color:var(--coffee);margin-bottom:8px;font-family:var(--font-btn);letter-spacing:1px;text-transform:uppercase;">The Solution</div>
+          <p style="font-size:12.5px;line-height:1.8;color:var(--dark-grey);">An Arduino-based system using GPS modules to continuously monitor vessel location against predefined maritime boundaries, triggering audible and visual alerts when approaching or crossing restricted zones.</p>
+        </div>
+      </div>
+    `,
+    right: `
+      <div class="page-content stagger-children">
+        <div style="font-size:12px;font-weight:700;color:var(--coffee);margin-bottom:10px;font-family:var(--font-btn);letter-spacing:1px;text-transform:uppercase;">Architecture</div>
+        <div style="background:rgba(247,243,235,0.8);border-radius:10px;padding:16px;margin-bottom:14px;border:1px solid rgba(184,134,59,0.15);">
+          ${['GPS Module','→ Microcontroller (Arduino)','→ Border Detection Logic','→ Alert System','→ Fisherman Notification'].map((s,i) => 
+            `<div style="font-family:var(--font-mono);font-size:11px;color:${i===0?'var(--gold)':'var(--dark-grey)'};padding:4px 0;${i>0?'padding-left:12px;':''}">${s}</div>`
+          ).join('')}
+        </div>
+        <div style="font-size:12px;font-weight:700;color:var(--coffee);margin-bottom:8px;font-family:var(--font-btn);letter-spacing:1px;text-transform:uppercase;">Key Features</div>
+        <ul class="checklist">
+          <li>Real-time GPS coordinate tracking</li>
+          <li>Predefined maritime border zones</li>
+          <li>Immediate alert on boundary approach</li>
+          <li>Low power consumption design</li>
+          <li>Reliable operation in marine conditions</li>
+          <li>Simple, fisherman-friendly interface</li>
+        </ul>
+        <div class="tech-tags" style="margin-top:12px;">
+          <span class="tech-tag">IoT</span>
+          <span class="tech-tag">Embedded Systems</span>
+        </div>
+        <a href="https://github.com/Gopikakaruppaiah" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-family:var(--font-btn);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(184,134,59,0.4);padding-bottom:2px;">View on GitHub →</a>
+      </div>
+    `
+  },
+
+  // Spread 7: Project 2 Detail (pages 13-14)
+  {
+    left: `
+      <div class="page-content stagger-children">
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent);letter-spacing:2px;margin-bottom:6px;">PROJECT 02 · 2025</div>
+        <div class="section-heading" style="font-size:22px;">Smart Stress<br>Monitoring System</div>
+        <div style="font-family:var(--font-hand);font-size:15px;color:var(--accent);margin-bottom:16px;">Wearable Technology · Mobile Application · IoT</div>
+        <div class="philosophy-note">
+          <div class="philosophy-text" style="font-size:14px;">
+            Designed and implemented a smart fitness assistant to enhance user workouts and health tracking.
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <div style="font-size:12px;font-weight:700;color:var(--coffee);margin-bottom:8px;font-family:var(--font-btn);letter-spacing:1px;text-transform:uppercase;">Overview</div>
+          <p style="font-size:12.5px;line-height:1.8;color:var(--dark-grey);">Designed and implemented a smart fitness assistant to enhance user workouts and health tracking.</p>
+        </div>
+        <div class="tech-tags" style="margin-top:16px;">
+          <span class="tech-tag">Wearable Technology</span>
+          <span class="tech-tag">Mobile Application</span>
+          <span class="tech-tag">IoT</span>
+        </div>
+        <a href="https://github.com/Gopikakaruppaiah" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-family:var(--font-btn);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(184,134,59,0.4);padding-bottom:2px;">View on GitHub →</a>
+      </div>
+    `,
+    right: `
+      <div class="page-content stagger-children">
+        <div style="font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--coffee);margin-bottom:14px;">Timeline · 2025</div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-title">Smart Fitness Assistant</div>
+            <div class="timeline-sub">Designed and implemented a system to enhance user workouts and health tracking</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-title">Wearable Integration</div>
+            <div class="timeline-sub">Connected wearable technology to mobile application</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-title">IoT Implementation</div>
+            <div class="timeline-sub">Integrated IoT components for real-time data collection</div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+
+  // Spread 8: Project 3 Detail (pages 15-16)
+  {
+    left: `
+      <div class="page-content stagger-children">
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent);letter-spacing:2px;margin-bottom:6px;">PROJECT 03 · 2026</div>
+        <div class="section-heading" style="font-size:20px;">Automatic Smart Investment<br>Decision System for Stock Market</div>
+        <div style="font-family:var(--font-hand);font-size:15px;color:var(--accent);margin-bottom:16px;">Deep Learning · CNN · TensorFlow · Data Analytics</div>
+        <div class="philosophy-note">
+          <div class="philosophy-text" style="font-size:14px;">
+            Developed an AI-powered stock market prediction system that analyzes historical market data and generates investment recommendations.
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <div style="font-size:12px;font-weight:700;color:var(--coffee);margin-bottom:8px;font-family:var(--font-btn);letter-spacing:1px;text-transform:uppercase;">Overview</div>
+          <p style="font-size:12.5px;line-height:1.8;color:var(--dark-grey);">Developed an AI-powered stock market prediction system that analyzes historical market data and generates investment recommendations.</p>
+        </div>
+        <div class="tech-tags" style="margin-top:16px;">
+          <span class="tech-tag">Deep Learning</span>
+          <span class="tech-tag">CNN</span>
+          <span class="tech-tag">TensorFlow</span>
+          <span class="tech-tag">Data Analytics</span>
+        </div>
+        <a href="https://github.com/Gopikakaruppaiah" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-family:var(--font-btn);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(184,134,59,0.4);padding-bottom:2px;">View on GitHub →</a>
+      </div>
+    `,
+    right: `
+      <div class="page-content stagger-children">
+        <div style="font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--coffee);margin-bottom:14px;">Timeline · 2026</div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-title">Historical Data Analysis</div>
+            <div class="timeline-sub">Analyzed historical stock market data using Deep Learning</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-title">CNN Model</div>
+            <div class="timeline-sub">Built a Convolutional Neural Network using TensorFlow</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-title">Investment Recommendations</div>
+            <div class="timeline-sub">Generated data-driven investment recommendations from model output</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-title">Data Analytics</div>
+            <div class="timeline-sub">Applied data analytics to present insights clearly</div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+
+  // Spread 9: Internship + Certifications (pages 17-18)
+  {
+    left: `
+      <div class="page-content stagger-children">
+        <div class="section-heading">Experience</div>
+        <div class="section-subheading">"Learning by building real software."</div>
+        <div style="margin-bottom:16px;">
+          <div class="internship-company">Ether Infotech</div>
+          <div class="internship-role">Full Stack Development Intern</div>
+          <div>
+            <span class="internship-badge">📅 June 2025 · 15 Days</span>
+            <span class="internship-badge">📍 Coimbatore</span>
+          </div>
+          <div style="font-size:12.5px;line-height:1.8;color:var(--dark-grey);margin-top:12px;">
+            Developed a <strong>Job Application Portal</strong> during the internship using full-stack technologies, providing efficient job posting, application management, and user profile functionalities.
+          </div>
+        </div>
+        <div class="tech-tags" style="margin-top:12px;">
+          <span class="tech-tag">Full Stack Technologies</span>
+        </div>
+      </div>
+    `,
+    right: `
+      <div class="page-content stagger-children">
+        <div class="section-heading" style="font-size:22px;">Certifications</div>
+        <div class="section-subheading">"Learning never stops."</div>
+        <div class="cert-card">
+          <div class="cert-badge">🏅</div>
+          <div>
+            <div class="cert-name">MathWorks Onramp </div>
+            <div class="cert-provider">MathWorks</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-badge">🏅</div>
+          <div>
+            <div class="cert-name">Bentley ProjectWise fundamentals </div>
+            <div class="cert-provider">Bentley</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-badge">🏅</div>
+          <div>
+            <div class="cert-name">LinkedIn Learning Mongodb,SpringBoot </div>
+            <div class="cert-provider">LinkedIn Learning</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-badge">🏅</div>
+          <div>
+            <div class="cert-name">Cloud Computing · 2025</div>
+            <div class="cert-provider">NPTEL</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-badge">🏅</div>
+          <div>
+            <div class="cert-name">Advanced Statistical Analysis and Tools · 2025</div>
+            <div class="cert-provider">Coursera</div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+
+  // Spread 10: Workshops + Leadership (pages 19-20)
+  {
+    left: `
+      <div class="page-content stagger-children">
+        <div class="section-heading" style="font-size:22px;">Workshops</div>
+        <div class="section-subheading">"Curiosity led me here."</div>
+        <div class="workshop-item">
+          <div class="workshop-icon">🤖</div>
+          <div>
+            <div class="workshop-title">Arduino Robotics Workshop</div>
+            <div class="workshop-host">SNS College of Technology, Coimbatore</div>
+            <div class="workshop-year">2023</div>
+          </div>
+        </div>
+        <div class="workshop-item">
+          <div class="workshop-icon">📊</div>
+          <div>
+            <div class="workshop-title">IEEE SPS Regional Meeting on Machine Learning for Signal Processing Applications</div>
+            <div class="workshop-host">Kumaraguru College of Technology</div>
+            <div class="workshop-year">2024</div>
+          </div>
+        </div>
+        <div class="workshop-item">
+          <div class="workshop-icon">🧠</div>
+          <div>
+            <div class="workshop-title">Mastering AI: From Theory to Practice (TECHNOTRONZ'24)</div>
+            <div class="workshop-host">PSG College of Technology</div>
+            <div class="workshop-year">2024</div>
+          </div>
+        </div>
+        <div class="achievements-grid" style="margin-top:16px;">
+          <div class="achievement-item">
+            <div class="achievement-val">3+</div>
+            <div class="achievement-label">Projects</div>
+          </div>
+          <div class="achievement-item">
+            <div class="achievement-val">5+</div>
+            <div class="achievement-label">Certs</div>
+          </div>
+          <div class="achievement-item">
+            <div class="achievement-val">3</div>
+            <div class="achievement-label">Workshops</div>
+          </div>
+        </div>
+      </div>
+    `,
+    right: `
+      <div class="page-content stagger-children">
+        <div class="section-heading" style="font-size:22px;">Leadership</div>
+        <div class="section-subheading">"Creating opportunities for others."</div>
+        <div class="leadership-card">
+          <div class="leadership-role">Executive Coordinator</div>
+          <div class="leadership-event">Treasure Hunt Event · Kanam 26</div>
+          <div style="font-size:12px;color:var(--dark-grey);margin-top:2px;">National Level Intercollegiate Techno-Cultural Sports Fest</div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent);margin-top:4px;">2026 · Dr. N.G.P. Institute of Technology</div>
+          <p style="font-size:12.5px;line-height:1.8;color:var(--dark-grey);margin-top:12px;">Served as Executive Coordinator for the Treasure Hunt event at Kanam 26, a National Level Intercollegiate Techno-Cultural Sports Fest organized by Dr. N.G.P. Institute of Technology in 2026.</p>
+        </div>
+        <div class="philosophy-note" style="margin-top:16px;">
+          <div class="philosophy-text" style="font-size:14px;">
+            Leadership isn't about authority — it's about making sure everyone around you succeeds.
+          </div>
+        </div>
+      </div>
+    `
+  },
+
+  // Spread 11: Contact (pages 21-22)
+  {
+    left: `
+      <div class="page-content stagger-children">
+        <div class="section-heading">Let's Connect</div>
+        <div class="section-subheading">"Let's build something amazing together."</div>
+        <p style="font-size:13px;line-height:1.8;color:var(--dark-grey);margin-bottom:16px;">
+          Whether you're a recruiter, developer, mentor, or collaborator — I'd love to connect and explore what we can build together.
+        </p>
+        <div class="contact-letter">
+          <div class="contact-info-row">
+            <div class="contact-icon">📍</div>
+            Coimbatore
+          </div>
+          <div class="contact-info-row">
+            <div class="contact-icon">📞</div>
+            7200518275
+          </div>
+          <div class="contact-info-row">
+            <div class="contact-icon">✉️</div>
+            gopikakaruppaiah15@gmail.com
+          </div>
+          <div class="contact-info-row">
+            <a href="https://github.com/Gopikakaruppaiah" target="_blank" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--dark-grey);">
+              <div class="contact-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              </div>
+              github.com/Gopikakaruppaiah
+            </a>
+          </div>
+          <div class="contact-info-row">
+            <a href="https://www.linkedin.com/in/gopika-m-764715287" target="_blank" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--dark-grey);">
+              <div class="contact-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--gold)"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </div>
+              linkedin.com/in/gopika-m-764715287
+            </a>
+          </div>
+        </div>
+      </div>
+    `,
+    right: `
+      <div class="page-content stagger-children">
+        <div style="font-family:var(--font-serif);font-size:18px;font-weight:700;color:var(--coffee);margin-bottom:16px;">Send a Message</div>
+        <div id="book-contact-form">
+          <div class="form-group">
+            <label class="form-label" for="bk-name">Full Name</label>
+            <input class="form-input" type="text" id="bk-name" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bk-email">Email Address</label>
+            <input class="form-input" type="email" id="bk-email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bk-subject">Subject</label>
+            <input class="form-input" type="text" id="bk-subject" placeholder="What's on your mind?">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bk-msg">Message</label>
+            <textarea class="form-input form-textarea" id="bk-msg" placeholder="Your message..."></textarea>
+          </div>
+          <button class="form-submit" onclick="submitContactForm('bk')">
+            Send Message
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+        <div id="bk-form-success" style="display:none;text-align:center;padding:24px 0;">
+          <div style="font-size:48px;margin-bottom:12px;">✉️</div>
+          <div style="font-family:var(--font-serif);font-size:20px;color:var(--coffee);font-weight:700;">Message Sent!</div>
+          <div style="font-size:13px;color:var(--dark-grey);margin-top:6px;line-height:1.6;">Thank you for reaching out.<br>I'll get back to you soon.</div>
+        </div>
+      </div>
+    `
+  },
+
+  // Spread 12: Back Cover (pages 23-24)
+  {
+    left: `
+      <div class="page-content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;">
+        <div style="font-family:var(--font-serif);font-size:36px;font-weight:700;color:var(--coffee);margin-bottom:6px;">Thank You</div>
+        <div style="font-family:var(--font-hand);font-size:20px;color:var(--accent);margin-bottom:24px;">for reading</div>
+        <div style="font-family:var(--font-serif);font-size:18px;font-weight:700;color:var(--black);margin-bottom:20px;">Journey of Gopika M</div>
+        <div style="font-family:var(--font-hand);font-size:16px;color:var(--dark-grey);line-height:2.2;max-width:340px;">
+          Every page represents<br>
+          a lesson learned,<br>
+          a challenge overcome,<br>
+          and a step closer<br>
+          to becoming the engineer<br>
+          I aspire to be.
+        </div>
+        <div style="margin-top:28px;width:80px;height:1.5px;background:linear-gradient(to right,transparent,var(--gold),transparent);"></div>
+        <div style="font-family:var(--font-hand);font-size:18px;color:var(--accent);margin-top:20px;">— Gopika M</div>
+        <button class="continue-btn" onclick="closeBook()" style="margin-top:28px;">Close Book</button>
+      </div>
+    `,
+    right: `
+      <div class="page-content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;background:linear-gradient(160deg,#6B3A1F 0%,#8B4E28 50%,#4A1E08 100%);border-radius:0 12px 12px 0;">
+        <div style="font-family:var(--font-serif);font-size:14px;color:var(--accent);letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;">Connect With Me</div>
+        <div class="back-cover-cta">
+          <a href="https://github.com/Gopikakaruppaiah" target="_blank" class="back-cta-btn">GitHub</a>
+          <a href="https://www.linkedin.com/in/gopika-m-764715287" target="_blank" class="back-cta-btn">LinkedIn</a>
+          <a href="#" onclick="downloadResume(event)" class="back-cta-btn">Resume</a>
+        </div>
+        <div style="margin-top:48px;width:60px;height:1px;background:rgba(184,134,59,0.3);"></div>
+        <div style="margin-top:20px;font-family:var(--font-mono);font-size:10px;color:rgba(198,156,109,0.35);letter-spacing:2px;">© 2026 GOPIKA M</div>
+      </div>
+    `
+  }
+];
+
+// Page-to-spread mapping
+// Spread index, and which page number corresponds
+const SPREADS_START_PAGE = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23];
+let currentSpread = 0;
+let bookOpen = false;
+
+/* ============================================================
+   RENDER PAGE SPREAD
+   ============================================================ */
+function renderSpread(spreadIndex) {
+  if (spreadIndex < 0 || spreadIndex >= pages.length) return;
+  currentSpread = spreadIndex;
+  const spread = pages[spreadIndex];
+  const leftContent = document.getElementById('left-content');
+  const rightContent = document.getElementById('right-content');
+  const leftNum = document.getElementById('left-page-num');
+  const rightNum = document.getElementById('right-page-num');
+
+  const pageNum = SPREADS_START_PAGE[spreadIndex];
+
+  leftContent.innerHTML = spread.left;
+  rightContent.innerHTML = spread.right;
+  leftNum.textContent = `— ${pageNum} —`;
+  rightNum.textContent = `— ${pageNum + 1} —`;
+
+  // Add entrance animation
+  document.getElementById('left-page').classList.remove('page-enter');
+  document.getElementById('right-page').classList.remove('page-enter');
+  requestAnimationFrame(() => {
+    document.getElementById('left-page').classList.add('page-enter');
+    document.getElementById('right-page').classList.add('page-enter');
+  });
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function nextPage() {
+  if (currentSpread < pages.length - 1) {
+    renderSpread(currentSpread + 1);
+  }
+}
+
+function prevPage() {
+  if (currentSpread > 0) {
+    renderSpread(currentSpread - 1);
+  } else {
+    closeBook();
+  }
+}
+
+function goToPage(pageNum) {
+  // Find the spread that contains this page number
+  let targetSpread = 0;
+  for (let i = 0; i < SPREADS_START_PAGE.length; i++) {
+    if (SPREADS_START_PAGE[i] <= pageNum) targetSpread = i;
+  }
+  if (!bookOpen) openBook(targetSpread);
+  else renderSpread(targetSpread);
+}
+
+/* ============================================================
+   BOOK OPEN / CLOSE
+   ============================================================ */
+function openBook(targetSpread = 0) {
+  if (bookOpen) return;
+  bookOpen = true;
+  const closedBook = document.getElementById('closed-book');
+  const openBook = document.getElementById('open-book');
+  const bookmarks = document.getElementById('bookmarks-rail');
+
+  // Animate cover closing
+  closedBook.style.transition = 'opacity 0.4s ease, transform 0.6s ease';
+  closedBook.style.transform = 'scale(1.05)';
+  closedBook.style.opacity = '0';
+
+  setTimeout(() => {
+    closedBook.style.display = 'none';
+    openBook.classList.add('visible');
+    openBook.style.opacity = '0';
+    openBook.style.transform = 'scale(0.95)';
+    openBook.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    requestAnimationFrame(() => {
+      openBook.style.opacity = '1';
+      openBook.style.transform = 'scale(1)';
+    });
+    renderSpread(targetSpread);
+  }, 500);
+}
+
+function closeBook() {
+  if (!bookOpen) return;
+  bookOpen = false;
+  const closedBook = document.getElementById('closed-book');
+  const openBookEl = document.getElementById('open-book');
+
+  openBookEl.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+  openBookEl.style.opacity = '0';
+  openBookEl.style.transform = 'scale(0.95)';
+
+  setTimeout(() => {
+    openBookEl.classList.remove('visible');
+    closedBook.style.display = 'block';
+    closedBook.style.opacity = '0';
+    closedBook.style.transform = 'scale(0.95)';
+    closedBook.style.transition = 'opacity 0.5s ease, transform 0.6s ease';
+    requestAnimationFrame(() => {
+      closedBook.style.opacity = '1';
+      closedBook.style.transform = 'scale(1)';
+    });
+  }, 400);
+}
+
+/* ============================================================
+   KEYBOARD NAVIGATION
+   ============================================================ */
+document.addEventListener('keydown', e => {
+  if (!bookOpen) {
+    if (e.key === 'Enter' || e.key === ' ') openBook();
+    return;
+  }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextPage();
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevPage();
+  if (e.key === 'Escape') closeBook();
+});
+
+/* ============================================================
+   MODE SWITCHER
+   ============================================================ */
+let recruiterMode = false;
+
+function toggleMode() {
+  recruiterMode = !recruiterMode;
+  const toggle = document.getElementById('mode-toggle');
+  const label = document.getElementById('mode-label');
+  const bookWorld = document.getElementById('book-world');
+  const recruiterView = document.getElementById('recruiter-view');
+  const deskScene = document.getElementById('desk-scene');
+
+  toggle.classList.toggle('active', recruiterMode);
+  toggle.setAttribute('aria-checked', String(recruiterMode));
+
+  if (recruiterMode) {
+    label.textContent = 'Recruiter Mode';
+    bookWorld.style.transition = 'opacity 0.4s ease';
+    bookWorld.style.opacity = '0';
+    deskScene.style.transition = 'opacity 0.4s ease';
+    deskScene.style.opacity = '0';
+    setTimeout(() => {
+      bookWorld.style.display = 'none';
+      deskScene.style.display = 'none';
+      document.body.classList.add('mode-recruiter');
+      document.body.style.background = 'var(--cream)';
+      recruiterView.classList.add('visible');
+      recruiterView.style.opacity = '0';
+      recruiterView.style.transition = 'opacity 0.4s ease';
+      requestAnimationFrame(() => { recruiterView.style.opacity = '1'; });
+      initRecruiterObserver();
+    }, 400);
+  } else {
+    label.textContent = 'Story Mode';
+    recruiterView.style.transition = 'opacity 0.4s ease';
+    recruiterView.style.opacity = '0';
+    setTimeout(() => {
+      recruiterView.classList.remove('visible');
+      document.body.classList.remove('mode-recruiter');
+      document.body.style.background = '';
+      bookWorld.style.display = 'flex';
+      deskScene.style.display = 'block';
+      bookWorld.style.opacity = '0';
+      deskScene.style.opacity = '0';
+      requestAnimationFrame(() => {
+        bookWorld.style.opacity = '1';
+        deskScene.style.opacity = '1';
+      });
+    }, 400);
+  }
+}
+
+function initRecruiterObserver() {
+  const els = document.querySelectorAll('.rs-observe');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Animate counters inside this element
+        entry.target.querySelectorAll('[data-target]').forEach(counter => {
+          animateCounter(counter);
+        });
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+
+function animateCounter(el) {
+  const target = parseFloat(el.getAttribute('data-target'));
+  const isDecimal = target % 1 !== 0;
+  const duration = 1200;
+  const start = performance.now();
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const value = target * eased;
+    el.textContent = isDecimal ? value.toFixed(2) : Math.floor(value) + (progress < 1 ? '' : (target % 1 === 0 && target >= 3 ? '+' : ''));
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = isDecimal ? target.toFixed(2) : (Number.isInteger(target) ? target + (target >= 3 ? '+' : '') : target);
+  }
+  requestAnimationFrame(update);
+}
+
+/* ============================================================
+   CONTACT FORM
+   ============================================================ */
+function submitContactForm(prefix) {
+  const name = document.getElementById(`${prefix}-name`)?.value?.trim();
+  const email = document.getElementById(`${prefix}-email`)?.value?.trim();
+  const msg = document.getElementById(`${prefix}-msg`)?.value?.trim();
+
+  if (!name || !email || !msg) {
+    const inputs = document.querySelectorAll(`#${prefix}-name, #${prefix}-email, #${prefix}-msg`);
+    inputs.forEach(el => {
+      if (!el.value.trim()) {
+        el.style.borderColor = '#e74c3c';
+        el.style.animation = 'shake 0.3s ease';
+        setTimeout(() => { el.style.borderColor = ''; el.style.animation = ''; }, 1000);
+      }
+    });
+    return;
+  }
+
+  // Show success
+  const form = document.getElementById(`${prefix}-contact-form`) || document.getElementById('book-contact-form');
+  const success = document.getElementById(`${prefix}-form-success`) || document.getElementById('bk-form-success');
+  if (form) form.style.display = 'none';
+  if (success) success.style.display = 'block';
+}
+
+/* ============================================================
+   RESUME DOWNLOAD
+   ============================================================ */
+function downloadResume(e) {
+  e.preventDefault();
+  const link = document.createElement('a');
+  link.href = 'Gopika M Resume.pdf';
+  link.download = 'Gopika M Resume.pdf';
+  link.target = '_blank';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const ls = document.getElementById('loading-screen');
+    ls.classList.add('fade-out');
+    setTimeout(() => {
+      ls.style.display = 'none';
+      document.getElementById('mode-switcher').style.display = 'flex';
+    }, 800);
+  }, 2500);
+});
+
+/* ============================================================
+   SHAKE ANIMATION (form error)
+   ============================================================ */
+const shakeStyle = document.createElement('style');
+shakeStyle.textContent = `
+@keyframes shake {
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}
+  40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(4px)}
+}
+`;
+document.head.appendChild(shakeStyle);
+</script>
+
+</body>
+</html>
